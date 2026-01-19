@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年次休暇計算</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 20px;
+  background: #f5f5f5;
+}
+h2 { font-size: 20px; }
+input, button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  margin-top: 5px;
+}
+.box {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+<h2>年次休暇計算</h2>
+
+<div class="box">
+  残日数
+  <input id="d" type="number">
+
+  残時間
+  <input id="h0" type="number">
+
+  残分
+  <input id="m" type="number">
+
+  使用時間
+  <input id="u" type="number">
+
+  <button onclick="c()">計算</button>
+</div>
+
+<div class="box" id="o"></div>
+
+<script>
+function c(){
+  var DAY = 7.75;
+
+  var d = Number(document.getElementById("d").value) || 0;
+  var h = Number(document.getElementById("h0").value) || 0;
+  var m = Number(document.getElementById("m").value) || 0;
+  var u = Number(document.getElementById("u").value) || 0;
+
+  var total = d * DAY + h + m / 60 - u;
+
+  if (total < 0) {
+    document.getElementById("o").textContent = "残りがマイナスです";
+    return;
+  }
+
+  var rd = Math.floor(total / DAY);
+  var rem = total - rd * DAY;
+  var rh = Math.floor(rem);
+  var rm = Math.round((rem - rh) * 60);
+
+  document.getElementById("o").textContent =
+    "残り：" + rd + "日と" + rh + "時間" + rm + "分（合計 " +
+    total.toFixed(2) + "時間）";
+}
+</script>
+</body>
+</html>
